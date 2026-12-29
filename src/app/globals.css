@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ==========================================================================
+   Default Brand Preset: Atelier Nord (Coastal Slate)
+   ========================================================================== */
+:root {
+  color-scheme: light dark;
+
+  --font-display: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --surface-alt: #eceff2;
+  --border: #9aa5b1;
+  --border-subtle: #d5dce3;
+  --text: #172026;
+  --muted: #4b5563;
+
+  --accent: #0e7490;
+  --accent-hover: #0c5f76;
+  --accent-fg: #ffffff;
+  --accent-soft: #e6f2f5;
+
+  --ok-fg: #0f5132;
+  --ok-bg: #e6f4ec;
+  --ok-bd: #2b7a52;
+
+  --warn-fg: #7c3f00;
+  --warn-bg: #fff3e0;
+  --warn-bd: #a85a00;
+
+  --err-fg: #842029;
+  --err-bg: #fce8e6;
+  --err-bd: #b02a37;
+
+  --info-fg: #1e3a5f;
+  --info-bg: #eaf1f8;
+  --info-bd: #4a6f9c;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0e1419;
+  --surface: #151c23;
+  --surface-alt: #1e2730;
+  --border: #64748b;
+  --border-subtle: #2b3642;
+  --text: #f1f5f9;
+  --muted: #b0becb;
+
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-fg: #082f49;
+  --accent-soft: #112b38;
+
+  --ok-fg: #86efac;
+  --ok-bg: #102b1e;
+  --ok-bd: #3f9c6c;
+
+  --warn-fg: #fcd34d;
+  --warn-bg: #2c210b;
+  --warn-bd: #c98a1c;
+
+  --err-fg: #fca5a5;
+  --err-bg: #311417;
+  --err-bd: #dc2626;
+
+  --info-fg: #93c5fd;
+  --info-bg: #15253a;
+  --info-bd: #5b87bd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #0e1419;
+    --surface: #151c23;
+    --surface-alt: #1e2730;
+    --border: #64748b;
+    --border-subtle: #2b3642;
+    --text: #f1f5f9;
+    --muted: #b0becb;
+
+    --accent: #38bdf8;
+    --accent-hover: #7dd3fc;
+    --accent-fg: #082f49;
+    --accent-soft: #112b38;
+
+    --ok-fg: #86efac;
+    --ok-bg: #102b1e;
+    --ok-bd: #3f9c6c;
+
+    --warn-fg: #fcd34d;
+    --warn-bg: #2c210b;
+    --warn-bd: #c98a1c;
+
+    --err-fg: #fca5a5;
+    --err-bg: #311417;
+    --err-bd: #dc2626;
+
+    --info-fg: #93c5fd;
+    --info-bg: #15253a;
+    --info-bd: #5b87bd;
+  }
+}
+
+/* ==========================================================================
+   Second Brand Preset: Kanso Craft 簡素工坊 (Warm Terracotta & Linen)
+   ========================================================================== */
+:root[data-brand="terracotta"] {
+  --bg: #faf6f1;
+  --surface: #fffdf9;
+  --surface-alt: #f0e7dc;
+  --border: #a38f7d;
+  --border-subtle: #dfd2c3;
+  --text: #271e18;
+  --muted: #5c4d41;
+
+  --accent: #b4532a;
+  --accent-hover: #96421f;
+  --accent-fg: #ffffff;
+  --accent-soft: #f7e9e1;
+}
+
+:root[data-brand="terracotta"][data-theme="dark"] {
+  --bg: #16110d;
+  --surface: #201914;
+  --surface-alt: #2b221b;
+  --border: #786657;
+  --border-subtle: #3b2f26;
+  --text: #f7efe8;
+  --muted: #cabcb0;
+
+  --accent: #f59e6c;
+  --accent-hover: #f9b892;
+  --accent-fg: #261108;
+  --accent-soft: #362015;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-brand="terracotta"]:not([data-theme="light"]) {
+    --bg: #16110d;
+    --surface: #201914;
+    --surface-alt: #2b221b;
+    --border: #786657;
+    --border-subtle: #3b2f26;
+    --text: #f7efe8;
+    --muted: #cabcb0;
+
+    --accent: #f59e6c;
+    --accent-hover: #f9b892;
+    --accent-fg: #261108;
+    --accent-soft: #362015;
+  }
+}
+
+html {
+  accent-color: var(--accent);
+  scrollbar-color: var(--border) var(--surface-alt);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Native <dialog> scroll containment & backdrop (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  padding: 0;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(15 18 22 / 0.55);
+}
+
+dialog.store-modal {
+  width: min(calc(100% - 2rem), 32rem);
+  max-height: calc(100dvh - 2rem);
+  border-radius: 0.75rem;
+  margin: auto;
+  overflow: auto;
+}
+
+dialog.store-drawer-right {
+  width: min(100vw, 27rem);
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100vw;
+  margin: 0 0 0 auto;
+  border-radius: 0;
+  border-right: 0;
+  border-top: 0;
+  border-bottom: 0;
+  overflow: auto;
+}
+
+dialog.store-drawer-left {
+  width: min(85vw, 19rem);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 auto 0 0;
+  border-radius: 0;
+  border-left: 0;
+  border-top: 0;
+  border-bottom: 0;
+  overflow: auto;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Forced Colors Mode accessibility */
+@media (forced-colors: active) {
+  dialog:modal {
+    border: 1px solid CanvasText;
+  }
+}
