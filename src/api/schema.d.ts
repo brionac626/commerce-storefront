@@ -257,8 +257,9 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * 接收 Mock 金流服務非同步 Webhook 通知
-         * @description 以 HMAC-SHA256 驗證 `X-Payment-Signature`（格式：`t=<unix>,v1=<hex>`），並以
+         * 接收獨立 Mock 金流服務非同步 Webhook 通知
+         * @description 接收獨立微服務 `payment-mock-service`（`brionac626/payment-mock-service`）之事件回呼，
+         *     以 HMAC-SHA256 驗證 `X-Payment-Signature`（格式：`t=<unix>,v1=<hex>`），並以
          *     `X-Payment-Event-Id` 執行去重（Idempotency）避免重複入帳。
          */
         post: operations["handlePaymentWebhook"];
@@ -707,7 +708,7 @@ export interface components {
             /** @example evt_01JXYZ... */
             eventId: string;
             /** @enum {string} */
-            eventType: "payment.succeeded" | "payment.failed" | "payment.expired" | "refund.succeeded";
+            eventType: "payment.succeeded" | "payment.captured" | "payment.pending_action" | "payment.authorized" | "payment.failed" | "payment.expired" | "payment.voided" | "refund.succeeded" | "refund.failed";
             sessionId: string;
             /** Format: uuid */
             orderId: string;

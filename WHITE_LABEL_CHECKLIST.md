@@ -1,6 +1,6 @@
 # White-Label 單品牌快速開站複製清單
 
-本專案採 **Single-Tenant Template（單品牌範本）** 設計，將品牌文案、主輔色、Logo、主視覺與後端組態集中管理。複製此套 4 Repo 打造全新的個人或品牌電商商城時，請依序完成下列檢核項目：
+本專案採 **Single-Tenant Template（單品牌範本）** 設計，將品牌文案、主輔色、Logo、主視覺與後端組態集中管理。複製此套 4 個品牌 Repo（開發／演示可選用獨立的 [`payment-mock-service`](https://github.com/brionac626/payment-mock-service)，正式上線替換 `PAYMENT_PROVIDER` 後即可移除）打造全新的個人或品牌電商商城時，請依序完成下列檢核項目：
 
 ## 1. 品牌設定與視覺主題（`commerce-storefront`）
 

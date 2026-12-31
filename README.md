@@ -1,8 +1,8 @@
 # commerce-storefront
 
-單品牌範本電商微服務 Demo 的 **購物網站前端 MVP**（Repo 2 / 4）。
+單品牌範本電商微服務 Demo 的 **購物網站前端 MVP**（Repo 2 / 5）。
 
-採用 **Next.js 16（App Router, standalone）+ React 19 + TypeScript + Tailwind CSS v4 + OpenAPI 型別管線**，內建 **2 組 White-Label 品牌主題預設檔**（執行期透過 `BRAND_PRESET` 無需重建映像檔即時換皮）、SSR/SEO（Open Graph、JSON-LD `Product`、`sitemap.xml`、`robots.txt`）、訪客購物車登入自動合併、以及完整串接 `payment-mock-service` 的結帳與輪詢閉環。
+採用 **Next.js 16（App Router, standalone）+ React 19 + TypeScript + Tailwind CSS v4 + OpenAPI 型別管線**，內建 **2 組 White-Label 品牌主題預設檔**（執行期透過 `BRAND_PRESET` 無需重建映像檔即時換皮）、SSR/SEO（Open Graph、JSON-LD `Product`、`sitemap.xml`、`robots.txt`）、訪客購物車登入自動合併、以及完整串接獨立 [`payment-mock-service`](https://github.com/brionac626/payment-mock-service)（開發者控制台 `http://localhost:8081/console`）的結帳與輪詢閉環。
 
 ## 功能範圍（STF-M1 ~ STF-M4）
 
